@@ -1,0 +1,76 @@
+checks:
+  reach:
+    enabled: true
+    threshold: 3.0
+    ping_compensation: 0.005
+    max_history_ms: 100
+  timer:
+    enabled: true
+    max_packets_per_second: 23
+    grace_seconds: 5
+  flight:
+    enabled: true
+    max_horizontal_speed: 0.35
+
+alerts:
+  notify_console: true
+
+chi:
+  engine:
+    enabled: true
+  persistence:
+    type: memory
+    sqlite_path: ./plugins/Probability/data/baseline.db
+    prune_interval_hours: 24
+    raw_observations_enabled: false
+    raw_sample_rate: 0.1
+  observables:
+    movement_delta_xz:
+      enabled: true
+      test_mode: true
+      fallback_to_legacy: true
+    movement_delta_y:
+      enabled: true
+      test_mode: true
+      fallback_to_legacy: true
+    inter_packet_arrival_ms:
+      enabled: true
+      test_mode: true
+      fallback_to_legacy: true
+    attack_distance:
+      enabled: false
+      test_mode: true
+      fallback_to_legacy: true
+    gcd_value:
+      enabled: true
+      test_mode: true
+      fallback_to_legacy: false
+    yaw_delta:
+      enabled: true
+      test_mode: true
+      fallback_to_legacy: false
+  thresholds:
+    empirical_percentile: 99.5
+    min_samples_for_threshold: 100
+    global_fallback_threshold: 50.0
+  baselines:
+    self_decay_half_life_intervals: 10
+    world_decay_half_life_intervals: 20
+    ping_bucket_width_ms: 50
+    min_players_per_bucket: 5
+    context_split_enabled: true
+  intervals:
+    duration_ms: 5000
+    min_samples_per_interval: 10
+  trend:
+    window_size_intervals: 100
+    spike_z_score_threshold: 3.0
+    drift_slope_threshold: 0.5
+    step_change_p_value: 0.01
+    jitter_cv_threshold: 1.5
+    too_consistent_std_threshold: 0.1
+  flagging:
+    confidence_threshold: 0.8
+    min_flagged_intervals: 3
+    cooldown_intervals: 3
+    suspicion_decay_half_life: 5

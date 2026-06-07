@@ -1,0 +1,24 @@
+name: Probability
+version: 1.0.0
+main: net.faris.probability.ProbabilityPlugin
+author: faris
+
+commands:
+  probability:
+    description: Probability anti-cheat commands
+    usage: /probability <alerts|watch|debug|status|reload> [args]
+    aliases: [prob, p]
+
+permissions:
+  probability.alerts:
+    description: View anti-cheat alerts
+    default: op
+  probability.debug:
+    description: View raw player data
+    default: op
+  probability.admin:
+    description: Admin commands
+    default: op
+  probability.reload:
+    description: Reload anti-cheat config
+    default: op
