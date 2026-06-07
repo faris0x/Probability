@@ -1,4 +1,4 @@
-package net.faris.probability.chi;
+package net.faris.probability.stats;
 
 public class WeightedHistogram {
     private final Histogram histogram;

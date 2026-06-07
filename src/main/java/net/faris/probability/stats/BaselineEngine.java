@@ -1,15 +1,15 @@
-package net.faris.probability.chi;
+package net.faris.probability.stats;
 
-import net.faris.probability.chi.config.ChiConfig;
-import net.faris.probability.chi.config.ObservableConfig;
-import net.faris.probability.chi.store.BaselineStore;
-import net.faris.probability.chi.store.MemoryStore;
+import net.faris.probability.stats.config.StatsConfig;
+import net.faris.probability.stats.config.ObservableConfig;
+import net.faris.probability.stats.store.BaselineStore;
+import net.faris.probability.stats.store.MemoryStore;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class BaselineEngine {
-    private final ChiConfig config;
+    private final StatsConfig config;
     private final BaselineStore store;
     private final Map<String, Map<ObservableKey, WeightedHistogram>> worldBaselines = new ConcurrentHashMap<>();
     private final Map<String, Map<ObservableKey, WeightedHistogram>> selfBaselines = new ConcurrentHashMap<>();
@@ -18,12 +18,12 @@ public class BaselineEngine {
     private final Map<String, Map<ObservableKey, Double>> suspicionScores = new ConcurrentHashMap<>();
     private int intervalCount = 0;
 
-    public BaselineEngine(ChiConfig config) {
+    public BaselineEngine(StatsConfig config) {
         this.config = config;
         this.store = new MemoryStore(config.globalFallbackThreshold());
     }
 
-    public BaselineEngine(ChiConfig config, BaselineStore store) {
+    public BaselineEngine(StatsConfig config, BaselineStore store) {
         this.config = config;
         this.store = store;
     }

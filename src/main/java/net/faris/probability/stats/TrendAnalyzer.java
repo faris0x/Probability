@@ -1,4 +1,4 @@
-package net.faris.probability.chi;
+package net.faris.probability.stats;
 
 import java.util.ArrayDeque;
 import java.util.Deque;

@@ -1,8 +1,8 @@
 package net.faris.probability;
 
-import net.faris.probability.chi.*;
-import net.faris.probability.chi.config.ChiConfig;
-import net.faris.probability.chi.config.ObservableConfig;
+import net.faris.probability.stats.*;
+import net.faris.probability.stats.config.StatsConfig;
+import net.faris.probability.stats.config.ObservableConfig;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -38,7 +38,7 @@ public class PlayerData {
     private final Map<ObservableKey, Histogram> currentInterval = new ConcurrentHashMap<>();
     private EnumSet<Context> currentContext = EnumSet.of(Context.WALKING);
     private BaselineEngine baselineEngine;
-    private ChiConfig chiConfig;
+    private StatsConfig chiConfig;
     private long intervalStartNanos;
     private long intervalStartMs;
 
@@ -50,7 +50,7 @@ public class PlayerData {
         this.intervalStartMs = System.currentTimeMillis();
     }
 
-    public void setChiEngine(BaselineEngine baselineEngine, ChiConfig chiConfig) {
+    public void setChiEngine(BaselineEngine baselineEngine, StatsConfig chiConfig) {
         this.baselineEngine = baselineEngine;
         this.chiConfig = chiConfig;
     }

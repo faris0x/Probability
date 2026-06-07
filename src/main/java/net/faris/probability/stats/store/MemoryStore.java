@@ -1,6 +1,6 @@
-package net.faris.probability.chi.store;
+package net.faris.probability.stats.store;
 
-import net.faris.probability.chi.*;
+import net.faris.probability.stats.*;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;

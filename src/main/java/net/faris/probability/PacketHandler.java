@@ -5,9 +5,9 @@ import io.netty.channel.ChannelDuplexHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelPromise;
 
-import net.faris.probability.chi.*;
-import net.faris.probability.chi.config.ChiConfig;
-import net.faris.probability.chi.config.ObservableConfig;
+import net.faris.probability.stats.*;
+import net.faris.probability.stats.config.StatsConfig;
+import net.faris.probability.stats.config.ObservableConfig;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -183,7 +183,7 @@ public class PacketHandler extends ChannelDuplexHandler {
         lastPacketTime = now;
         lastInterPacketTime = now;
 
-        ChiConfig chiConfig = ((ProbabilityPlugin) plugin).getChiConfig();
+        StatsConfig chiConfig = ((ProbabilityPlugin) plugin).getStatsConfig();
 
         ObservableConfig flightConfig = chiConfig.observable(ObsType.MOVEMENT_DELTA_XZ);
         if (!flightConfig.enabled() || flightConfig.fallbackToLegacy()) {
@@ -354,7 +354,7 @@ public class PacketHandler extends ChannelDuplexHandler {
 
         data.recordObservable(ObsType.ATTACK_DISTANCE, Context.WALKING, bestDist);
 
-        ChiConfig chiConfig = ((ProbabilityPlugin) plugin).getChiConfig();
+        StatsConfig chiConfig = ((ProbabilityPlugin) plugin).getStatsConfig();
         ObservableConfig reachConfig = chiConfig.observable(ObsType.ATTACK_DISTANCE);
 
         if (!reachConfig.enabled() || reachConfig.fallbackToLegacy()) {

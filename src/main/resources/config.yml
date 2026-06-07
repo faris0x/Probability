@@ -15,7 +15,7 @@ checks:
 alerts:
   notify_console: true
 
-chi:
+stats:
   engine:
     enabled: true
   persistence:

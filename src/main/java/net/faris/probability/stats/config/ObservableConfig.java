@@ -1,4 +1,4 @@
-package net.faris.probability.chi.config;
+package net.faris.probability.stats.config;
 
 public class ObservableConfig {
     private boolean enabled;

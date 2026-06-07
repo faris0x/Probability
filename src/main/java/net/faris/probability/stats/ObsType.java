@@ -1,4 +1,4 @@
-package net.faris.probability.chi;
+package net.faris.probability.stats;
 
 public enum ObsType {
     MOVEMENT_DELTA_XZ("movement_delta_xz", "xz"),

@@ -1,11 +1,11 @@
-package net.faris.probability.chi.config;
+package net.faris.probability.stats.config;
 
-import net.faris.probability.chi.HistogramStrategy;
-import net.faris.probability.chi.ObsType;
+import net.faris.probability.stats.HistogramStrategy;
+import net.faris.probability.stats.ObsType;
 
 import java.util.*;
 
-public class ChiConfig {
+public class StatsConfig {
     private boolean engineEnabled = true;
     private String persistenceType = "memory";
     private String sqlitePath = "./plugins/Probability/data/baseline.db";
@@ -39,7 +39,7 @@ public class ChiConfig {
     private int cooldownIntervals = 3;
     private double suspicionDecayHalfLife = 5;
 
-    public ChiConfig() {
+    public StatsConfig() {
         for (ObsType obs : ObsType.values()) {
             observables.put(obs, new ObservableConfig(true, true, hasLegacyFallback(obs)));
         }

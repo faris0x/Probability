@@ -1,6 +1,6 @@
 package net.faris.probability;
 
-import net.faris.probability.chi.*;
+import net.faris.probability.stats.*;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;

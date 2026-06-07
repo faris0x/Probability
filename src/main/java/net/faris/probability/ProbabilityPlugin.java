@@ -1,7 +1,7 @@
 package net.faris.probability;
 
-import net.faris.probability.chi.*;
-import net.faris.probability.chi.config.ChiConfig;
+import net.faris.probability.stats.*;
+import net.faris.probability.stats.config.StatsConfig;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -22,7 +22,7 @@ public class ProbabilityPlugin extends JavaPlugin implements Listener {
     private ACConfig acConfig;
     private ProbabilityCommand command;
     private BaselineEngine baselineEngine;
-    private ChiConfig chiConfig;
+    private StatsConfig chiConfig;
     private long lastIntervalCheck;
 
     @Override
@@ -30,7 +30,7 @@ public class ProbabilityPlugin extends JavaPlugin implements Listener {
         acConfig = new ACConfig(this);
         acConfig.load();
 
-        chiConfig = loadChiConfig();
+        chiConfig = loadStatsConfig();
         baselineEngine = new BaselineEngine(chiConfig);
 
         command = new ProbabilityCommand(this);
@@ -190,7 +190,7 @@ public class ProbabilityPlugin extends JavaPlugin implements Listener {
         return baselineEngine;
     }
 
-    public ChiConfig getChiConfig() {
+    public StatsConfig getStatsConfig() {
         return chiConfig;
     }
 
@@ -215,8 +215,8 @@ public class ProbabilityPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    private ChiConfig loadChiConfig() {
-        ChiConfig cfg = new ChiConfig();
+    private StatsConfig loadStatsConfig() {
+        StatsConfig cfg = new StatsConfig();
 
         cfg.observable(ObsType.MOVEMENT_DELTA_XZ).setEnabled(true);
         cfg.observable(ObsType.MOVEMENT_DELTA_XZ).setTestMode(true);

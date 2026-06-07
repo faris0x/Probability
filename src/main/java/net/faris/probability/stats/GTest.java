@@ -1,4 +1,4 @@
-package net.faris.probability.chi;
+package net.faris.probability.stats;
 
 public class GTest {
     private static final double EPSILON = 0.5;

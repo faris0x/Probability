@@ -1,4 +1,4 @@
-package net.faris.probability.chi;
+package net.faris.probability.stats;
 
 public enum HistogramStrategy {
     LINEAR,
